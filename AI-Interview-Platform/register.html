@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - AI Interview Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-6WQK0Sg5QzVJl5XGZz2T9r9a5AhzJpyvnpRZtcVazjbVp+4nN+roIq2L2WvoS1Dcpef2YsXxqUnQFfl6VY1rKA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-page="register">
+    <section class="auth-shell">
+        <div class="login-panel glass-card animate-fade-in">
+            <div class="auth-header">
+                <div>
+                    <p class="eyebrow">Join the platform</p>
+                    <h1>Create your account</h1>
+                    <p>Register with your email to access AI interview practice, resume analysis, and progress tracking.</p>
+                </div>
+                <div class="brand-badge">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flashes">
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('register') }}" class="auth-form">
+                <label class="label-field">Full name</label>
+                <input class="input-field" type="text" name="full_name" placeholder="Your full name" required />
+
+                <label class="label-field">Email address</label>
+                <input class="input-field" type="email" name="email" placeholder="you@example.com" required />
+
+                <label class="label-field">Password</label>
+                <input class="input-field" type="password" name="password" placeholder="Create a password" required />
+
+                <label class="label-field">Confirm password</label>
+                <input class="input-field" type="password" name="confirm_password" placeholder="Repeat your password" required />
+
+                <button class="action-button gradient-button" type="submit">Create account</button>
+            </form>
+
+            <div class="split-action">
+                <span>Already have an account?</span>
+                <a class="link-button" href="{{ url_for('login') }}">Sign in</a>
+            </div>
+        </div>
+    </section>
+    <footer class="site-footer glass-card animate-fade-in delay-2">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="brand-mark">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div>
+                    <p>AI Interview Platform</p>
+                    <span>Secure account creation for every candidate.</span>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>Navigate</h4>
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('interview') }}">Interview</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="#">Help center</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 AI Interview Platform</span>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Analyzer - AI Interview Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-6WQK0Sg5QzVJl5XGZz2T9r9a5AhzJpyvnpRZtcVazjbVp+4nN+roIq2L2WvoS1Dcpef2YsXxqUnQFfl6VY1rKA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-page="resume">
+    <main class="resume-shell">
+        <section class="resume-header glass-card animate-fade-in">
+            <div>
+                <span class="eyebrow">Resume Analyzer</span>
+                <h1>Upload your resume and get ATS-ready recommendations.</h1>
+                <p>Our backend processes the file and returns realistic feedback including detected skills, missing keywords, and a polished summary.</p>
+            </div>
+            <div>
+                <a href="{{ url_for('dashboard') }}" class="link-button"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+            </div>
+        </section>
+
+        <section class="upload-panel glass-card animate-fade-in delay-1">
+            <form action="{{ url_for('upload_resume') }}" method="POST" enctype="multipart/form-data" class="upload-form">
+                <label class="label-field" for="resume_file">Upload your resume</label>
+                <div class="file-input-wrapper">
+                    <input type="file" id="resume_file" name="resume_file" accept=".pdf,.docx" required />
+                    <span class="file-note">Choose a PDF or DOCX file.</span>
+                </div>
+                <button class="action-button gradient-button" type="submit">Analyze Resume</button>
+            </form>
+        </section>
+
+        {% if analysis %}
+        <section class="analysis-grid">
+            <div class="analysis-card glass-card animate-fade-in delay-2">
+                <p class="eyebrow">ATS Score</p>
+                <div class="score-large">{{ analysis.ats_score }}%</div>
+                <p>AI resume scan suggests strong compatibility with technical and communication skills.</p>
+            </div>
+
+            <div class="analysis-card glass-card animate-fade-in delay-3">
+                <p class="eyebrow">Detected Skills</p>
+                <div class="tag-list">
+                    {% for skill in analysis.detected_skills %}
+                        <span class="tag">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="analysis-card glass-card animate-fade-in delay-4">
+                <p class="eyebrow">Missing Skills</p>
+                <div class="tag-list">
+                    {% if analysis.missing_skills %}
+                        {% for skill in analysis.missing_skills %}
+                            <span class="tag secondary">{{ skill }}</span>
+                        {% endfor %}
+                    {% else %}
+                        <span class="tag secondary">No critical skills missing</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="analysis-card glass-card animate-fade-in delay-5">
+                <p class="eyebrow">Recommendations</p>
+                <ul class="feature-list">
+                    {% for suggestion in analysis.suggestions %}
+                        <li>{{ suggestion }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+        {% endif %}
+    </main>
+    <footer class="site-footer glass-card animate-fade-in delay-2">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="brand-mark">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div>
+                    <p>AI Interview Platform</p>
+                    <span>Optimize your resume for modern hiring.</span>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>Quick links</h4>
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('interview') }}">Interview</a>
+                    <a href="{{ url_for('login') }}">Login</a>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <a href="#">Careers</a>
+                    <a href="#">Legal</a>
+                    <a href="#">Privacy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 AI Interview Platform</span>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

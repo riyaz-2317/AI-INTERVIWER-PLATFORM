@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Interview Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-6WQK0Sg5QzVJl5XGZz2T9r9a5AhzJpyvnpRZtcVazjbVp+4nN+roIq2L2WvoS1Dcpef2YsXxqUnQFfl6VY1rKA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-page="index">
+    <div class="page-shell">
+        <div class="background-glow"></div>
+        <header class="page-header glass-panel">
+            <a class="brand-link" href="{{ url_for('login') }}">
+                <span class="brand-icon"><i class="fa-solid fa-robot"></i></span>
+                <span class="brand-text">AI Interview</span>
+            </a>
+            <nav class="page-nav">
+                <a href="{{ url_for('resume') }}">Resume Analyzer</a>
+                <a href="{{ url_for('login') }}">Login</a>
+                <a class="nav-pill" href="{{ url_for('register') }}">Register</a>
+            </nav>
+        </header>
+
+        <main class="landing-content">
+            <section class="hero-section glass-panel hero-gradient">
+                <div class="hero-copy">
+                    <span class="eyebrow">Smarter interview prep, powered by AI</span>
+                    <h1>Train with AI, land your next role.</h1>
+                    <p>Get premium interview simulations, resume insights, and performance analytics all in one dark-mode platform.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="{{ url_for('login') }}">Login to Start</a>
+                        <a class="button button-secondary" href="{{ url_for('register') }}">Create Account</a>
+                        <a class="button button-ghost" href="{{ url_for('resume') }}">Open Resume Analyzer</a>
+                    </div>
+                </div>
+                <aside class="hero-panel">
+                    <div class="hero-card stats-card glow-card">
+                        <div class="card-header">
+                            <span>Performance Pulse</span>
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div class="metrics-grid">
+                            <div>
+                                <strong>94%</strong>
+                                <span>Question accuracy</span>
+                            </div>
+                            <div>
+                                <strong>28</strong>
+                                <span>Mock interviews</span>
+                            </div>
+                            <div>
+                                <strong>4.8/5</strong>
+                                <span>AI feedback score</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                        <div>
+                            <p>Launch faster</p>
+                            <strong>60% faster review cycles</strong>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+
+            <section class="stats-section">
+                <div class="stat-card glass-panel">
+                    <p>AI Interview Questions</p>
+                    <strong>720+</strong>
+                </div>
+                <div class="stat-card glass-panel">
+                    <p>Resume Analyses</p>
+                    <strong>1.2K</strong>
+                </div>
+                <div class="stat-card glass-panel">
+                    <p>Live Feedback Sessions</p>
+                    <strong>280</strong>
+                </div>
+                <div class="stat-card glass-panel">
+                    <p>Candidate Success</p>
+                    <strong>98%</strong>
+                </div>
+            </section>
+
+            <section class="features-section">
+                <div class="section-header">
+                    <span>Features</span>
+                    <h2>Everything you need for confident interview readiness</h2>
+                </div>
+                <div class="features-grid">
+                    <article class="feature-card glass-panel">
+                        <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h3>AI Interview Coach</h3>
+                        <p>Practice with adaptive prompts, receive instant feedback, and improve continuously.</p>
+                    </article>
+                    <article class="feature-card glass-panel">
+                        <div class="feature-icon"><i class="fa-solid fa-file-lines"></i></div>
+                        <h3>Resume Analyzer</h3>
+                        <p>Optimize your resume for ATS keywords, structure, and career storytelling.</p>
+                    </article>
+                    <article class="feature-card glass-panel">
+                        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Interview Readiness</h3>
+                        <p>Track your strengths, weaknesses, and progress with actionable AI insights.</p>
+                    </article>
+                    <article class="feature-card glass-panel">
+                        <div class="feature-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <h3>Premium Dark UI</h3>
+                        <p>Experience a polished, responsive design built for focus and productivity.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

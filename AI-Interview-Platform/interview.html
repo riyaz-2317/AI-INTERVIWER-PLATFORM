@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interview - AI Interview Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-6WQK0Sg5QzVJl5XGZz2T9r9a5AhzJpyvnpRZtcVazjbVp+4nN+roIq2L2WvoS1Dcpef2YsXxqUnQFfl6VY1rKA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-page="interview">
+    <div class="interview-shell">
+        <div class="interview-header glass-card animate-fade-in">
+            <div>
+                <span class="eyebrow">Live Interview</span>
+                <h1>Choose your role and begin answering questions.</h1>
+            </div>
+            <div class="header-actions">
+                <a class="pill" href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a class="pill" href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </div>
+
+        <div class="interview-grid">
+            <aside class="interview-sidebar glass-card animate-fade-in delay-1">
+                <label class="label-field" for="roleSelector">Select Role</label>
+                <select id="roleSelector" class="input-field">
+                    <option value="">Select a role</option>
+                    {% for role in roles %}
+                        <option value="{{ role }}">{{ role }}</option>
+                    {% endfor %}
+                </select>
+
+                <div class="timer-card">
+                    <p>Time Remaining</p>
+                    <strong id="timerValue">10:00</strong>
+                </div>
+
+                <div class="progress-summary">
+                    <p>Progress</p>
+                    <div class="progress-track">
+                        <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <span id="progressText">0 / 5</span>
+                </div>
+            </aside>
+
+            <section class="interview-card glass-card animate-fade-in delay-2">
+                <div class="question-top">
+                    <div>
+                        <p class="eyebrow">Question <span id="questionIndex">1</span> of <span id="totalQuestions">5</span></p>
+                        <h2 id="questionText">Select a role to load questions.</h2>
+                    </div>
+                    <span id="difficultyBadge" class="pill badge">Difficulty</span>
+                </div>
+
+                <div class="answer-block">
+                    <textarea id="answerInput" placeholder="Type your answer here..." rows="8" disabled></textarea>
+                </div>
+
+                <div class="interview-actions">
+                    <button id="previousButton" class="action-button outline-button" type="button" disabled><i class="fa-solid fa-chevron-left"></i> Previous</button>
+                    <button id="nextButton" class="action-button gradient-button" type="button" disabled>Next Question <i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <button id="submitButton" class="action-button gradient-button full-width" type="button" disabled>Submit Answers</button>
+            </section>
+        </div>
+    </div>
+    <footer class="site-footer glass-card animate-fade-in delay-2">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="brand-mark">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div>
+                    <p>AI Interview Platform</p>
+                    <span>Keep the momentum going after every session.</span>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>Quick Links</h4>
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('resume') }}">Resume Analyzer</a>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <a href="#">Practice Guides</a>
+                    <a href="#">Community</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 AI Interview Platform</span>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Results - AI Interview Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-6WQK0Sg5QzVJl5XGZz2T9r9a5AhzJpyvnpRZtcVazjbVp+4nN+roIq2L2WvoS1Dcpef2YsXxqUnQFfl6VY1rKA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-page="result">
+    <main class="result-shell">
+        <section class="result-summary glass-card animate-fade-in">
+            <div class="summary-header">
+                <div>
+                    <span class="eyebrow">Interview Review</span>
+                    <h1>Your final interview score</h1>
+                    <p>{{ result.commentary }}</p>
+                </div>
+                <div class="score-badge">
+                    <span>{{ result.score }}%</span>
+                    <p>{{ result.grade }}</p>
+                </div>
+            </div>
+            <div class="summary-details">
+                <div class="detail-card">
+                    <p>Questions answered</p>
+                    <strong>{{ result.questions_count }}</strong>
+                </div>
+                <div class="detail-card">
+                    <p>Focus area</p>
+                    <strong>Keyword matching</strong>
+                </div>
+                <div class="detail-card">
+                    <p>Room to improve</p>
+                    <strong>{{ result.score < 85 and 'Structure & detail' or 'Great delivery' }}</strong>
+                </div>
+            </div>
+            <div class="result-actions">
+                <a href="{{ url_for('interview') }}" class="action-button gradient-button">Try Again</a>
+                <a href="{{ url_for('dashboard') }}" class="action-button outline-button">Back to Dashboard</a>
+            </div>
+        </section>
+
+        <section class="result-breakdown glass-card animate-fade-in delay-1">
+            <h2>Answer Breakdown</h2>
+            {% for item in result.results %}
+            <div class="breakdown-card">
+                <div class="breakdown-head">
+                    <div>
+                        <h3>{{ item.question }}</h3>
+                        <span class="pill">{{ item.difficulty }}</span>
+                    </div>
+                    <strong>{{ item.score }}%</strong>
+                </div>
+                <div class="breakdown-body">
+                    <div>
+                        <p class="small-label">Your answer</p>
+                        <p class="quote">{{ item.user_answer or 'No answer submitted.' }}</p>
+                    </div>
+                    <div>
+                        <p class="small-label">Recommended answer</p>
+                        <p class="quote recommended">{{ item.sample_answer }}</p>
+                    </div>
+                </div>
+                <div class="result-tags">
+                    <span class="tag">Matched: {{ item.matched_keywords | length }}</span>
+                    <span class="tag">Missing: {{ item.missing_keywords | length }}</span>
+                </div>
+                <p class="suggestion">{{ item.suggestions }}</p>
+            </div>
+            {% endfor %}
+        </section>
+    </main>
+    <footer class="site-footer glass-card animate-fade-in delay-2">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="brand-mark">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div>
+                    <p>AI Interview Platform</p>
+                    <span>Your performance insights in one place.</span>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>Explore</h4>
+                    <a href="{{ url_for('interview') }}">New practice session</a>
+                    <a href="{{ url_for('resume') }}">Resume analyzer</a>
+                    <a href="{{ url_for('dashboard') }}">Dashboard overview</a>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <a href="#">Blog</a>
+                    <a href="#">Help center</a>
+                    <a href="#">Privacy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 AI Interview Platform</span>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

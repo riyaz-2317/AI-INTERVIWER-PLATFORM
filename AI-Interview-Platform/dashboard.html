@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - AI Interview Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-6WQK0Sg5QzVJl5XGZz2T9r9a5AhzJpyvnpRZtcVazjbVp+4nN+roIq2L2WvoS1Dcpef2YsXxqUnQFfl6VY1rKA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-page="dashboard">
+    <div class="app-shell">
+        <aside class="sidebar animate-slide-in">
+            <div class="sidebar-brand">
+                <div class="brand-mark">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div>
+                    <p>🤖 AI Interview</p>
+                    <span>Premium SaaS</span>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a class="active" href="{{ url_for('dashboard') }}"><i class="fa-solid fa-gauge-high"></i>Dashboard</a></li>
+                    <li><a href="{{ url_for('interview') }}"><i class="fa-solid fa-brain"></i>AI Interview</a></li>
+                    <li><a href="{{ url_for('resume') }}"><i class="fa-solid fa-file-lines"></i>Resume Analyzer</a></li>
+                    <li><a href="{{ url_for('interview') }}"><i class="fa-solid fa-play"></i>Practice</a></li>
+                    <li><a href="#"><i class="fa-solid fa-ranking-star"></i>Leaderboard</a></li>
+                    <li><a href="#"><i class="fa-solid fa-bookmark"></i>Saved Answers</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chart-simple"></i>Reports</a></li>
+                    <li><a href="{{ url_for('logout') }}"><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="searchbar glass-panel">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" placeholder="Search reports, interviews, skills..." />
+                </div>
+                <div class="top-actions">
+                    <button id="searchToggle" class="icon-button" title="Toggle search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span class="btn-emoji" aria-hidden="true">🔍</span>
+                    </button>
+                    <button id="themeToggle" class="icon-button" title="Toggle theme">
+                        <i class="fa-solid fa-moon"></i>
+                        <span class="btn-emoji" aria-hidden="true">🌙</span>
+                    </button>
+                    <button id="notifyButton" class="icon-button" title="Notifications">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="btn-emoji" aria-hidden="true">🔔</span>
+                    </button>
+                    <div id="profileCard" class="profile-card glass-panel" title="Open profile">
+                        <img id="profileAvatar" src="{{ profile_image_url or 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&q=80' }}" alt="User avatar" />
+                        <div>
+                            <p id="profileGreeting">Hello, {{ user_name }}</p>
+                            <span>Candidate</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Profile Modal -->
+            <div id="profileModal" class="profile-modal" aria-hidden="true">
+                <div class="profile-modal-body glass-card">
+                    <header class="modal-head">
+                        <h3>Edit Profile</h3>
+                        <button id="closeProfileModal" class="icon-button"><i class="fa-solid fa-xmark"></i></button>
+                    </header>
+                    <form id="profileForm">
+                        <div class="avatar-row">
+                            <img id="avatarPreview" src="{{ profile_image_url or 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&q=80' }}" alt="avatar preview" />
+                            <div>
+                                <label class="file-input-wrapper">
+                                    <input type="file" id="avatarInput" name="avatar" accept="image/*" />
+                                    <span class="file-note">Choose a file</span>
+                                </label>
+                                <p class="muted">Recommended: 256×256, JPG/PNG</p>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label>Full name</label>
+                            <input type="text" name="full_name" id="profileFullName" value="{{ user_name }}" />
+                        </div>
+                        <div class="form-row">
+                            <label>Email</label>
+                            <input type="email" name="email" value="{{ session.get('user_email') }}" readonly />
+                        </div>
+                        <div class="form-row">
+                            <label>Current password (required to change)</label>
+                            <input type="password" name="current_password" id="currentPassword" />
+                        </div>
+                        <div class="form-row">
+                            <label>New password</label>
+                            <input type="password" name="new_password" id="newPassword" />
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="saveProfile" class="action-button gradient-button">Save changes</button>
+                            <button type="button" id="cancelProfile" class="link-button">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <section class="hero-card glass-card animate-fade-in">
+                <div class="hero-copy">
+                    <span class="eyebrow">Practice smarter</span>
+                    <h1>Ready to Ace Your Interview?</h1>
+                    <p>Practice smarter with AI-powered interviews, real-time feedback, and personalized recommendations.</p>
+                    <div class="hero-actions">
+                        <a class="action-button gradient-button" href="{{ url_for('interview') }}">Start AI Interview</a>
+                        <a class="action-button outline-button" href="{{ url_for('resume') }}">Upload Resume</a>
+                    </div>
+                </div>
+                <div class="hero-summary">
+                    <div class="stat-card">
+                        <p>Interviews Taken</p>
+                        <strong>{{ stats.interviews_taken }}</strong>
+                    </div>
+                    <div class="stat-card">
+                        <p>Average Score</p>
+                        <strong>{{ stats.average_score }}%</strong>
+                    </div>
+                    <div class="stat-card">
+                        <p>Best Score</p>
+                        <strong>{{ stats.best_score }}%</strong>
+                    </div>
+                    <div class="stat-card">
+                        <p>Total Practice</p>
+                        <strong>{{ stats.practice_hours }} hrs</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-grid">
+                <div class="card recent-card glass-card animate-fade-in delay-1">
+                    <div class="card-head">
+                        <div>
+                            <h2>Recent Interviews</h2>
+                            <p>Review your latest interview performance and trends.</p>
+                        </div>
+                        <button class="link-button">View all</button>
+                    </div>
+                    <ul class="recent-list">
+                        {% for item in stats.recent[:3] %}
+                        <li>
+                            <div>
+                                <strong class="recent-title">{{ item.title }}</strong>
+                                <span>Score: {{ item.score }}%</span>
+                            </div>
+                            <span class="pill">{{ item.score }}%</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="card chart-card glass-card animate-fade-in delay-2">
+                    <div class="card-head">
+                        <div>
+                            <h2>Performance Trend</h2>
+                            <p>Track progress across recent interview sessions.</p>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="performanceChart" aria-label="Performance chart" role="img"></canvas>
+                    </div>
+                </div>
+
+                <div class="card skills-card glass-card animate-fade-in delay-3">
+                    <div class="card-head">
+                        <div>
+                            <h2>Skills Performance</h2>
+                            <p>Identify strength areas you can improve on.</p>
+                        </div>
+                    </div>
+                    <div class="skills-list">
+                        {% for skill in stats.skills %}
+                        <div class="skill-row">
+                            <div class="skill-meta">
+                                <span>{{ skill.name }}</span>
+                                <strong>{{ skill.value }}%</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: {{ skill.value }}%;"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer class="site-footer glass-card animate-fade-in delay-2">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="brand-mark">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div>
+                    <p>AI Interview Platform</p>
+                    <span>Track your growth and prep with confidence.</span>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>Product</h4>
+                    <a href="{{ url_for('interview') }}">AI Interview</a>
+                    <a href="{{ url_for('resume') }}">Resume Analyzer</a>
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="#">Docs</a>
+                    <a href="#">SLA</a>
+                    <a href="#">Community</a>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Security</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 AI Interview Platform</span>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
