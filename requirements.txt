@@ -1,0 +1,10 @@
+Flask
+pandas
+python-docx
+PyPDF2
+flask
+pandas
+gunicorn
+flask-cors
+python-docx
+PyPDF2
